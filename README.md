@@ -1,55 +1,36 @@
 # game-tebak-angka
 tugas pemrograman
 
-```mermaid
-flowchart TD
-    A([Mulai]) --> B[Tampilkan Menu Utama]
-    B --> C{Pilih Menu}
-
-    C -->|1. Mulai Game| D[Buat Angka Rahasia 1-100]
-    C -->|2. Cara Bermain| E[Tampilkan Aturan Permainan]
-    C -->|3. Keluar| Z([Selesai])
-    C -->|Pilihan tidak valid| B
-
-    E --> B
-
-    D --> F[Atur Percobaan = 0<br/>Maksimal = 7]
-    F --> G[Masukkan Angka Tebakan]
-
-    G --> H{Input Valid?}
-    H -->|Tidak| I[Tampilkan Pesan Kesalahan]
-    I --> G
-    H -->|Ya| J[Tambah Jumlah Percobaan]
-
-    J --> K{Periksa Tebakan}
-
-    K -->|Benar| L[Hitung Skor]
-    L --> M[Tampilkan Jumlah Percobaan dan Skor]
+ D --> F[Atur Percobaan Maksimal 7]
+    F --> G[Masukkan Tebakan]
+    G --> H{Apakah Tebakan Benar?}
     
-    K -->|Terlalu Kecil| N[Tampilkan Petunjuk: Terlalu Kecil]
-    K -->|Terlalu Besar| O[Tampilkan Petunjuk: Terlalu Besar]
-
-    N --> P{Percobaan < 7?}
-    O --> P
-
-    P -->|Ya| G
-    P -->|Tidak| Q[Tampilkan Angka Rahasia dan Skor 0]
-
-    Q --> R{Mau Bermain Lagi?}
-    M --> R
-
-    R -->|Ya| B
-    R -->|Tidak| Z
-```
-
-## 1. Pendahuluan
-
-Game Tebak Angka adalah aplikasi permainan sederhana berbasis teks yang dibuat menggunakan bahasa pemrograman Python. Komputer memilih sebuah angka rahasia secara acak dari 1 sampai 100, kemudian pemain berusaha menebaknya.
-
-Pemain memiliki maksimal tujuh percobaan. Setiap tebakan akan diperiksa oleh program. Jika tebakan belum tepat, program memberikan petunjuk apakah angka yang dimasukkan terlalu kecil atau terlalu besar. Jika pemain berhasil, program menampilkan jumlah percobaan dan skor. Jika kesempatan habis, program menampilkan angka rahasia dan skor nol.
-
-Proyek ini juga menjadi sarana praktik pemrograman Python serta kolaborasi pengembangan perangkat lunak menggunakan Git dan GitHub.
-
+    H -->|Ya| I[Menampilkan Pesan Menang]
+    H -->|Tidak| J{Tebakan Terlalu Besar?}
+    
+    J -->|Ya| K[Tampilkflowchart TD
+    A([Mulai]) --> B[Menampilkan Main Menu]
+    B --> C{Pilih Menu}
+    
+    C -->|1. Mulai Game| D[Komputer Menghasilkan Angka Rahasia]
+    C -->|2. Cara Bermain| E[Menampilkan Instruksi Permainan]
+    C -->|3. Keluar| Z([Selesai])
+    C -->|Pilihan Tidak Valid| B
+    
+    E --> Ban Petunjuk Terlalu Besar]
+    J -->|Tidak| L[Tampilkan Petunjuk Terlalu Kecil]
+    
+    K --> M{Percobaan Masih Tersedia?}
+    L --> M
+    
+    M -->|Ya| G
+    M -->|Tidak| N[Menampilkan Angka Rahasia]
+    I --> O[Menampilkan Hasil Permainan]
+    N --> O
+    
+    O --> P{Bermain Lagi?}
+    P -->|Ya| D
+    P -->|Tidak| B
 ## 2. Fitur Utama
 
 1. **Menu utama** — pilihan untuk memulai permainan, melihat cara bermain, atau keluar.
